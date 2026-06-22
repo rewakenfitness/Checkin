@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RewakenFitness — Weekly Check-In</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--rf-black:#0f0f0f;--rf-card:#1a1a1a;--rf-border:#2c2c2c;--rf-silver:#999;--rf-white:#ebebeb;--rf-green:#4dde5a;--rf-green-dim:rgba(77,222,90,0.1)}
+body{background:var(--rf-black);font-family:'Barlow',sans-serif;color:var(--rf-white);min-height:100vh;padding-bottom:60px;overflow-x:hidden}
+.rf-hero{background:var(--rf-black);padding:44px 20px 36px;text-align:center;border-bottom:1px solid var(--rf-border);position:relative}
+.rf-hero::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:50%;height:1px;background:linear-gradient(90deg,transparent,var(--rf-green),transparent)}
+.rf-logo{display:inline-flex;align-items:center;gap:7px;margin-bottom:22px}
+.rf-logo-text{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,#777 0%,#ccc 50%,#777 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rf-logo-ring{width:20px;height:20px;border:2.5px solid var(--rf-green);border-right-color:transparent;border-radius:50%;position:relative;flex-shrink:0}
+.rf-logo-ring::after{content:'';position:absolute;bottom:-3px;right:-1px;border-left:4px solid var(--rf-green);border-top:3px solid transparent;border-bottom:3px solid transparent;transform:rotate(-30deg)}
+.rf-tag{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--rf-green);margin-bottom:10px}
+.rf-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.9rem,6vw,3rem);font-weight:700;line-height:1;letter-spacing:1px;text-transform:uppercase;color:var(--rf-white);margin-bottom:10px}
+.rf-h1 span{color:var(--rf-green)}
+.rf-sub{font-size:12px;color:var(--rf-silver);max-width:340px;margin:0 auto;line-height:1.65;font-weight:300}
+.rf-badge{display:inline-block;margin-top:14px;border:1px solid var(--rf-border);border-radius:3px;padding:4px 14px;font-size:9px;font-weight:600;color:var(--rf-silver);letter-spacing:1.5px}
+.rf-form{max-width:680px;margin:0 auto;padding:22px 14px 0}
+.rf-card{background:var(--rf-card);border:1px solid var(--rf-border);border-radius:3px;padding:22px 20px 18px;margin-bottom:10px;overflow:hidden;min-width:0}
+.rf-card-hdr{display:flex;align-items:center;gap:11px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--rf-border)}
+.rf-icon{font-size:15px;width:34px;height:34px;background:var(--rf-green-dim);border:1px solid rgba(77,222,90,0.15);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rf-card-title{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--rf-white)}
+.rf-card-sub{font-size:10px;color:var(--rf-silver);margin-top:2px}
+.rf-field{margin-bottom:16px;overflow:hidden}
+.rf-field:last-child{margin-bottom:0}
+.rf-label{display:block;font-size:10px;font-weight:700;color:var(--rf-silver);margin-bottom:7px;letter-spacing:1px;text-transform:uppercase}
+.rf-label .req{color:var(--rf-green)}
+.rf-input,.rf-textarea{display:block;width:100%;min-width:0;max-width:100%;border:1px solid var(--rf-border);border-radius:3px;padding:9px 11px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--rf-white);background:#0d0d0d;outline:none;box-sizing:border-box;-webkit-appearance:none;appearance:none;transition:border-color .18s}
+.rf-input:focus,.rf-textarea:focus{border-color:var(--rf-green);box-shadow:0 0 0 2px var(--rf-green-dim)}
+.rf-textarea{resize:vertical;min-height:68px;line-height:1.5}
+.rf-pills{display:flex;flex-wrap:wrap;gap:5px}
+.rf-pills input{display:none}
+.rf-pills label{padding:6px 11px;border-radius:2px;border:1px solid var(--rf-border);font-size:10px;font-weight:700;color:var(--rf-silver);cursor:pointer;transition:all .13s;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;user-select:none}
+.rf-pills input:checked+label{background:var(--rf-green);border-color:var(--rf-green);color:#0a0a0a}
+.rf-pills label:hover{border-color:var(--rf-green);color:var(--rf-green)}
+.rf-scale{display:flex;flex-direction:column;gap:8px}
+.rf-scale-num{text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:700;color:var(--rf-green);line-height:1}
+.rf-scale-lbl{display:flex;justify-content:space-between;font-size:9px;color:var(--rf-silver);letter-spacing:.5px}
+input[type=range]{width:100%;height:3px;appearance:none;-webkit-appearance:none;background:var(--rf-border);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--rf-green);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--rf-green);cursor:pointer;border:none}
+.rf-submit-wrap{text-align:center;padding-top:18px}
+.rf-btn{background:var(--rf-green);color:#0a0a0a;border:none;border-radius:2px;padding:15px 0;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;width:100%;max-width:400px;transition:opacity .2s;box-shadow:0 0 20px rgba(77,222,90,0.2)}
+.rf-btn:hover{opacity:.88}
+.rf-btn:disabled{opacity:.4;cursor:not-allowed}
+.rf-sending,.rf-success{display:none;text-align:center;padding:60px 20px}
+.rf-spinner{width:42px;height:42px;border:3px solid var(--rf-border);border-top-color:var(--rf-green);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rf-ring{width:64px;height:64px;border:2.5px solid var(--rf-green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:24px;box-shadow:0 0 24px rgba(77,222,90,0.2)}
+.rf-s-title{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--rf-white);margin-bottom:10px}
+.rf-s-sub{color:var(--rf-silver);font-size:13px;line-height:1.7}
+.rf-s-green{color:var(--rf-green);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:14px}
+</style>
+</head>
+<body>
+
+<div class="rf-hero">
+  <div class="rf-logo"><span class="rf-logo-text">RewakenFitness</span><span class="rf-logo-ring"></span></div>
+  <div class="rf-tag">Weekly Client Check-In</div>
+  <div class="rf-h1">How Are You<br><span>Performing?</span></div>
+  <div class="rf-sub">Be honest. Your progress depends on accurate feedback. This goes directly to your trainer.</div>
+  <div class="rf-badge" id="rf-week">WEEK OF —</div>
+</div>
+
+<div class="rf-form">
+  <form id="rf-form">
+
+    <!-- YOUR INFO -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">👤</div><div><div class="rf-card-title">Your Info</div><div class="rf-card-sub">Basic details for this entry</div></div></div>
+      <div class="rf-field"><label class="rf-label">Full Name <span class="req">*</span></label><input class="rf-input" id="rf-name" type="text" placeholder="e.g. Priya Sharma" required/></div>
+      <div class="rf-field"><label class="rf-label">Check-In Date</label><input class="rf-input" id="rf-date" type="text" placeholder="e.g. 22 Jun 2026"/></div>
+      <div class="rf-field"><label class="rf-label">Current Body Weight</label><input class="rf-input" id="rf-weight" type="text" placeholder="e.g. 62.5 kg"/></div>
+    </div>
+
+    <!-- OVERALL -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">🌡️</div><div><div class="rf-card-title">Overall This Week</div><div class="rf-card-sub">Set the tone — be honest</div></div></div>
+      <div class="rf-field"><label class="rf-label">How are you feeling overall? <span class="req">*</span></label>
+        <div class="rf-pills">
+          <input type="radio" name="overall" id="o1" value="Crushing it 🔥"><label for="o1">🔥 Crushing it</label>
+          <input type="radio" name="overall" id="o2" value="Pretty good 😊"><label for="o2">😊 Pretty good</label>
+          <input type="radio" name="overall" id="o3" value="Average 😐"><label for="o3">😐 Average</label>
+          <input type="radio" name="overall" id="o4" value="Struggling 😓"><label for="o4">😓 Struggling</label>
+          <input type="radio" name="overall" id="o5" value="Burnout 😩"><label for="o5">😩 Burnout</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Motivation Level (1 = Zero · 10 = On Fire)</label>
+        <div class="rf-scale">
+          <div class="rf-scale-num" id="mv">5</div>
+          <input type="range" min="1" max="10" value="5" id="mr" oninput="document.getElementById('mv').textContent=this.value">
+          <div class="rf-scale-lbl"><span>1 — Zero</span><span>10 — On Fire</span></div>
+        </div></div>
+    </div>
+
+    <!-- WORKOUT -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">🏋️</div><div><div class="rf-card-title">Workout Performance</div><div class="rf-card-sub">Consistency & intensity</div></div></div>
+      <div class="rf-field"><label class="rf-label">Sessions completed this week?</label>
+        <div class="rf-pills">
+          <input type="radio" name="sessions" id="s0" value="0"><label for="s0">0</label>
+          <input type="radio" name="sessions" id="s1" value="1"><label for="s1">1</label>
+          <input type="radio" name="sessions" id="s2" value="2"><label for="s2">2</label>
+          <input type="radio" name="sessions" id="s3" value="3"><label for="s3">3</label>
+          <input type="radio" name="sessions" id="s4" value="4"><label for="s4">4</label>
+          <input type="radio" name="sessions" id="s5" value="5+"><label for="s5">5+</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Completed all sets & reps?</label>
+        <div class="rf-pills">
+          <input type="radio" name="setsreps" id="sr1" value="Yes, all done ✅"><label for="sr1">Yes, all done</label>
+          <input type="radio" name="setsreps" id="sr2" value="Mostly yes"><label for="sr2">Mostly yes</label>
+          <input type="radio" name="setsreps" id="sr3" value="Struggled some"><label for="sr3">Struggled some</label>
+          <input type="radio" name="setsreps" id="sr4" value="Couldn't finish"><label for="sr4">Couldn't finish</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Energy during workouts?</label>
+        <div class="rf-pills">
+          <input type="radio" name="energy" id="e1" value="High ⚡"><label for="e1">⚡ High</label>
+          <input type="radio" name="energy" id="e2" value="Normal"><label for="e2">Normal</label>
+          <input type="radio" name="energy" id="e3" value="Low but managed"><label for="e3">Low but managed</label>
+          <input type="radio" name="energy" id="e4" value="Drained 😴"><label for="e4">😴 Drained</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Exercises getting easier?</label>
+        <div class="rf-pills">
+          <input type="radio" name="easier" id="ea1" value="Yes, quite a few"><label for="ea1">Yes, quite a few</label>
+          <input type="radio" name="easier" id="ea2" value="A couple"><label for="ea2">A couple</label>
+          <input type="radio" name="easier" id="ea3" value="Still challenging"><label for="ea3">Still challenging</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Any pain, soreness, or injury?</label><textarea class="rf-textarea" id="rf-pain" placeholder="e.g. Knee ache during squats, lower back tight..."></textarea></div>
+    </div>
+
+    <!-- DIET -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">🥗</div><div><div class="rf-card-title">Diet & Nutrition</div><div class="rf-card-sub">Consistency, hunger, hydration</div></div></div>
+      <div class="rf-field"><label class="rf-label">Meal plan consistency?</label>
+        <div class="rf-pills">
+          <input type="radio" name="mealcons" id="mc1" value="100% on track ✅"><label for="mc1">100%</label>
+          <input type="radio" name="mealcons" id="mc2" value="~75%"><label for="mc2">~75%</label>
+          <input type="radio" name="mealcons" id="mc3" value="~50%"><label for="mc3">~50%</label>
+          <input type="radio" name="mealcons" id="mc4" value="Below 50%"><label for="mc4">Below 50%</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Meals skipped? (select all that apply)</label>
+        <div class="rf-pills">
+          <input type="checkbox" name="skipmeal" id="sk0" value="Breakfast"><label for="sk0">Breakfast</label>
+          <input type="checkbox" name="skipmeal" id="sk1" value="Lunch"><label for="sk1">Lunch</label>
+          <input type="checkbox" name="skipmeal" id="sk2" value="Dinner"><label for="sk2">Dinner</label>
+          <input type="checkbox" name="skipmeal" id="sk3" value="Pre-workout"><label for="sk3">Pre-workout</label>
+          <input type="checkbox" name="skipmeal" id="sk4" value="None"><label for="sk4">None ✅</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Hunger this week?</label>
+        <div class="rf-pills">
+          <input type="radio" name="hunger" id="h1" value="Always hungry"><label for="h1">Always hungry</label>
+          <input type="radio" name="hunger" id="h2" value="Slightly hungry"><label for="h2">Slightly hungry</label>
+          <input type="radio" name="hunger" id="h3" value="Just right ✅"><label for="h3">Just right</label>
+          <input type="radio" name="hunger" id="h4" value="Often too full"><label for="h4">Too full</label>
+          <input type="radio" name="hunger" id="h5" value="No appetite"><label for="h5">No appetite</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Hitting water target?</label>
+        <div class="rf-pills">
+          <input type="radio" name="water" id="w1" value="Yes, always ✅"><label for="w1">Yes, always</label>
+          <input type="radio" name="water" id="w2" value="Most days"><label for="w2">Most days</label>
+          <input type="radio" name="water" id="w3" value="Rarely"><label for="w3">Rarely</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Digestive issues?</label>
+        <div class="rf-pills">
+          <input type="radio" name="digest" id="d1" value="None ✅"><label for="d1">None</label>
+          <input type="radio" name="digest" id="d2" value="Bloating"><label for="d2">Bloating</label>
+          <input type="radio" name="digest" id="d3" value="Constipation"><label for="d3">Constipation</label>
+          <input type="radio" name="digest" id="d4" value="Heavy/sluggish"><label for="d4">Heavy/sluggish</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Cravings or off-plan eating?</label><textarea class="rf-textarea" id="rf-cravings" placeholder="e.g. Craved sweets Thursday, went out Friday..."></textarea></div>
+    </div>
+
+    <!-- RECOVERY -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">😴</div><div><div class="rf-card-title">Recovery & Sleep</div><div class="rf-card-sub">Rest quality shapes your results</div></div></div>
+      <div class="rf-field"><label class="rf-label">Average sleep per night?</label>
+        <div class="rf-pills">
+          <input type="radio" name="sleep" id="sl1" value="Under 5 hrs"><label for="sl1">&lt;5 hrs</label>
+          <input type="radio" name="sleep" id="sl2" value="5–6 hrs"><label for="sl2">5–6 hrs</label>
+          <input type="radio" name="sleep" id="sl3" value="6–7 hrs"><label for="sl3">6–7 hrs</label>
+          <input type="radio" name="sleep" id="sl4" value="7–8 hrs ✅"><label for="sl4">7–8 hrs ✅</label>
+          <input type="radio" name="sleep" id="sl5" value="8+ hrs"><label for="sl5">8+ hrs</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Wake up feeling?</label>
+        <div class="rf-pills">
+          <input type="radio" name="wakeup" id="wu1" value="Refreshed ✅"><label for="wu1">Refreshed ✅</label>
+          <input type="radio" name="wakeup" id="wu2" value="Okay"><label for="wu2">Okay</label>
+          <input type="radio" name="wakeup" id="wu3" value="Groggy"><label for="wu3">Groggy</label>
+          <input type="radio" name="wakeup" id="wu4" value="Exhausted"><label for="wu4">Exhausted</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Stress Level (1 = Calm · 10 = High Stress)</label>
+        <div class="rf-scale">
+          <div class="rf-scale-num" id="sv">5</div>
+          <input type="range" min="1" max="10" value="5" id="sr-stress" oninput="document.getElementById('sv').textContent=this.value">
+          <div class="rf-scale-lbl"><span>1 — Very calm</span><span>10 — Very stressed</span></div>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Took scheduled rest days?</label>
+        <div class="rf-pills">
+          <input type="radio" name="rest" id="r1" value="Yes, properly ✅"><label for="r1">Yes, properly</label>
+          <input type="radio" name="rest" id="r2" value="Partially"><label for="r2">Partially</label>
+          <input type="radio" name="rest" id="r3" value="Added extra activity"><label for="r3">Extra activity</label>
+          <input type="radio" name="rest" id="r4" value="No rest at all"><label for="r4">No rest</label>
+        </div></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">📏</div><div><div class="rf-card-title">Body & Progress</div><div class="rf-card-sub">Scale, visuals, measurements</div></div></div>
+      <div class="rf-field"><label class="rf-label">How do you feel about the scale?</label>
+        <div class="rf-pills">
+          <input type="radio" name="scalefeel" id="sc1" value="Happy 😊"><label for="sc1">Happy 😊</label>
+          <input type="radio" name="scalefeel" id="sc2" value="Neutral"><label for="sc2">Neutral</label>
+          <input type="radio" name="scalefeel" id="sc3" value="Frustrated"><label for="sc3">Frustrated</label>
+          <input type="radio" name="scalefeel" id="sc4" value="Very frustrated"><label for="sc4">Very frustrated</label>
+          <input type="radio" name="scalefeel" id="sc5" value="Didn't weigh in"><label for="sc5">Didn't weigh in</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Visual changes? (mirror, clothes fit)</label>
+        <div class="rf-pills">
+          <input type="radio" name="visual" id="v1" value="Yes, clearly! 💪"><label for="v1">Yes, clearly 💪</label>
+          <input type="radio" name="visual" id="v2" value="Slightly"><label for="v2">Slightly</label>
+          <input type="radio" name="visual" id="v3" value="Not yet"><label for="v3">Not yet</label>
+        </div></div>
+      <div class="rf-field"><label class="rf-label">Measurements this week</label><input class="rf-input" id="rf-measure" type="text" placeholder="e.g. Waist 72 cm, Hips 92 cm…"/></div>
+    </div>
+
+    <!-- WINS -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">🏆</div><div><div class="rf-card-title">Wins & Challenges</div><div class="rf-card-sub">Don't skip this section</div></div></div>
+      <div class="rf-field"><label class="rf-label">Biggest WIN this week <span class="req">*</span></label><textarea class="rf-textarea" id="rf-win" placeholder="e.g. Didn't skip Monday even though I was tired!" required></textarea></div>
+      <div class="rf-field"><label class="rf-label">What felt hardest?</label><textarea class="rf-textarea" id="rf-hard" placeholder="e.g. Social dinner made sticking to diet tough..."></textarea></div>
+      <div class="rf-field"><label class="rf-label">Enjoying the process?</label>
+        <div class="rf-pills">
+          <input type="radio" name="enjoy" id="en1" value="Loving it 🔥"><label for="en1">Loving it 🔥</label>
+          <input type="radio" name="enjoy" id="en2" value="Mostly yes"><label for="en2">Mostly yes</label>
+          <input type="radio" name="enjoy" id="en3" value="It's okay"><label for="en3">It's okay</label>
+          <input type="radio" name="enjoy" id="en4" value="Feels like a chore"><label for="en4">Like a chore</label>
+        </div></div>
+    </div>
+
+    <!-- FLAGS -->
+    <div class="rf-card">
+      <div class="rf-card-hdr"><div class="rf-icon">⚠️</div><div><div class="rf-card-title">Flag for Trainer</div><div class="rf-card-sub">Anything your trainer must know</div></div></div>
+      <div class="rf-field"><label class="rf-label">Health issues or unusual symptoms?</label><textarea class="rf-textarea" id="rf-health" placeholder="e.g. Cold mid-week, cramps on Tuesday..."></textarea></div>
+      <div class="rf-field"><label class="rf-label">Upcoming events affecting your plan?</label><input class="rf-input" id="rf-events" type="text" placeholder="e.g. Wedding next weekend, travel soon..."/></div>
+      <div class="rf-field"><label class="rf-label">Questions for your trainer?</label><textarea class="rf-textarea" id="rf-q" placeholder="e.g. Can we swap leg day to Friday?"></textarea></div>
+    </div>
+
+    <div class="rf-submit-wrap">
+      <button type="submit" class="rf-btn" id="rf-submitbtn">SUBMIT CHECK-IN →</button>
+    </div>
+  </form>
+
+  <div class="rf-sending" id="rf-sending">
+    <div class="rf-spinner"></div>
+    <p style="color:#999;font-size:13px">Sending your check-in to the RewakenFitness team…</p>
+  </div>
+
+  <div class="rf-success" id="rf-success">
+    <div class="rf-ring">✓</div>
+    <div class="rf-s-title">Check-In Received</div>
+    <div class="rf-s-sub">Your trainer has been notified and will review your responses.<br>Keep showing up — consistency is everything.</div>
+    <div class="rf-s-green">💚 RewakenFitness — Keep Going</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(function(){ emailjs.init({ publicKey: "CKHRKLCPmzTgknHGS" }); })();
+
+const today = new Date();
+document.getElementById('rf-week').textContent = 'WEEK OF ' + today.toLocaleDateString('en-IN',{month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+document.getElementById('rf-date').value = today.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+const radio  = n => { const el = document.querySelector(`input[name="${n}"]:checked`); return el ? el.value : 'Not answered'; };
+const checks = n => { const els = [...document.querySelectorAll(`input[name="${n}"]:checked`)]; return els.length ? els.map(e=>e.value).join(', ') : 'None selected'; };
+const v = id => document.getElementById(id).value.trim() || 'Not provided';
+
+function buildEmail(d) {
+  const row = (label, value) => `<tr><td style="padding:8px 12px;font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid #1e1e1e;vertical-align:top;width:40%;word-break:break-word">${label}</td><td style="padding:8px 12px;font-size:13px;color:#e0e0e0;border-bottom:1px solid #1e1e1e;word-break:break-word">${value}</td></tr>`;
+  const section = (emoji, title, rows) => `<div style="margin-bottom:14px;border-radius:3px;overflow:hidden;border:1px solid #2a2a2a"><div style="background:#1a1a1a;padding:10px 14px"><span style="font-size:15px">${emoji}</span> <span style="font-family:sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#4dde5a">${title}</span></div><table style="width:100%;border-collapse:collapse;background:#111;table-layout:fixed">${rows}</table></div>`;
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#0a0a0a;font-family:Arial,sans-serif"><div style="max-width:600px;margin:0 auto;padding:20px 14px">
+<div style="text-align:center;padding:28px 20px;background:#111;border:1px solid #272727;border-radius:3px;margin-bottom:14px">
+  <div style="font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#4dde5a;margin-bottom:8px">RewakenFitness</div>
+  <div style="font-size:20px;font-weight:700;color:#efefef;letter-spacing:1px;text-transform:uppercase">Weekly Check-In Report</div>
+  <div style="margin-top:10px;display:inline-block;border:1px solid #2a2a2a;border-radius:3px;padding:3px 12px;font-size:10px;color:#888;letter-spacing:1px">${d.date} &nbsp;·&nbsp; ${d.name}</div>
+</div>
+${section('👤','Client Info', row('Name',d.name)+row('Date',d.date)+row('Weight',d.weight))}
+${section('🌡️','Overall', row('Feeling',d.overall)+row('Motivation',`<b style="color:#4dde5a;font-size:16px">${d.motivation}</b>/10`))}
+${section('🏋️','Workout', row('Sessions',d.sessions)+row('Sets & Reps',d.setsreps)+row('Energy',d.energy)+row('Getting easier',d.easier)+row('Pain/Injury',d.pain))}
+${section('🥗','Diet & Nutrition', row('Meal consistency',d.mealcons)+row('Skipped meals',d.skipped)+row('Hunger',d.hunger)+row('Water',d.water)+row('Digestion',d.digest)+row('Cravings',d.cravings))}
+${section('😴','Recovery & Sleep', row('Sleep/night',d.sleep)+row('Wake up',d.wakeup)+row('Stress level',`<b style="color:#4dde5a;font-size:16px">${d.stress}</b>/10`)+row('Rest days',d.rest))}
+${section('📏','Body & Progress', row('Scale feeling',d.scalefeel)+row('Visual changes',d.visual)+row('Measurements',d.measure))}
+${section('🏆','Wins & Challenges', row('Biggest win',`<span style="color:#4dde5a">${d.win}</span>`)+row('Hardest thing',d.hard)+row('Enjoying process',d.enjoy))}
+${section('⚠️','Flags for Trainer', row('Health issues',d.health)+row('Upcoming events',d.events)+row('Questions',d.trainerq))}
+<div style="text-align:center;padding:16px;font-size:10px;color:#444;letter-spacing:1px">REWAKENFITNESS — WEEKLY CHECK-IN FORM</div>
+</div></body></html>`;
+}
+
+document.getElementById('rf-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const name = document.getElementById('rf-name').value.trim();
+  if (!name) { alert('Please enter your name.'); return; }
+
+  const d = {
+    name, date: v('rf-date'), weight: v('rf-weight'),
+    overall: radio('overall'), motivation: document.getElementById('mr').value,
+    sessions: radio('sessions'), setsreps: radio('setsreps'),
+    energy: radio('energy'), easier: radio('easier'), pain: v('rf-pain'),
+    mealcons: radio('mealcons'), skipped: checks('skipmeal'),
+    hunger: radio('hunger'), water: radio('water'), digest: radio('digest'), cravings: v('rf-cravings'),
+    sleep: radio('sleep'), wakeup: radio('wakeup'),
+    stress: document.getElementById('sr-stress').value, rest: radio('rest'),
+    scalefeel: radio('scalefeel'), visual: radio('visual'), measure: v('rf-measure'),
+    win: v('rf-win'), hard: v('rf-hard'), enjoy: radio('enjoy'),
+    health: v('rf-health'), events: v('rf-events'), trainerq: v('rf-q')
+  };
+
+  document.getElementById('rf-form').style.display = 'none';
+  document.getElementById('rf-sending').style.display = 'block';
+
+  const subject = `[RewakenFitness] Weekly Check-In — ${d.name} (${d.date})`;
+  const htmlBody = buildEmail(d);
+  const recipients = ['rewakenfitness@gmail.com','lakshyasharma843@gmail.com','KunalU38@gmail.com'];
+
+  try {
+    await Promise.all(recipients.map(to =>
+      emailjs.send('service_hpe0m1l', 'template_419w344', {
+        to_email: to,
+        subject: subject,
+        client_name: d.name,
+        message: htmlBody,
+      })
+    ));
+    document.getElementById('rf-sending').style.display = 'none';
+    document.getElementById('rf-success').style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  } catch(err) {
+    console.error(err);
+    document.getElementById('rf-sending').style.display = 'none';
+    document.getElementById('rf-form').style.display = 'block';
+    alert('Could not send. Please try again or contact your trainer directly.');
+  }
+});
+</script>
+</body>
+</html>
